@@ -1,0 +1,11 @@
+# Core simulation and RL stack for the Go1 MuJoCo locomotion framework.
+# Tested with Python 3.10-3.12.
+
+mujoco>=3.1,<3.4          # MuJoCo 3.x physics engine and Python bindings
+gymnasium>=0.29           # Environment API
+stable-baselines3>=2.3    # PPO implementation
+torch>=2.1                # Neural-network backend (installed with SB3)
+numpy>=1.24               # Numerics
+tensorboard>=2.12         # Training curves and per-term reward logging
+imageio[ffmpeg]>=2.31     # Offscreen video recording during evaluation
+pyyaml>=6.0               # Optional YAML config overrides

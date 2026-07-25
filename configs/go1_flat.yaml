@@ -1,0 +1,69 @@
+# Example configuration override for flat-ground Go1 locomotion.
+#
+# Any subset of the fields defined in configs/default_config.py may be listed
+# here; anything omitted keeps its default. Load it with:
+#
+#     python train.py --config configs/go1_flat.yaml
+#
+# The values below simply restate a few common knobs so the schema is clear.
+
+ppo:
+  total_timesteps: 30000000
+  num_envs: 64
+  learning_rate: 3.0e-4
+  learning_rate_schedule: linear
+  ent_coef: 0.005
+  hidden_dims: [128, 128, 128]
+  activation: elu
+
+train:
+  seed: 1
+  device: auto
+  run_name: go1_flat
+  save_interval_steps: 2000000
+  eval_interval_steps: 2000000
+
+command:
+  lin_vel_x: [-0.5, 0.5]
+  lin_vel_y: [-0.25, 0.25]
+  ang_vel_z: [-0.5, 0.5]
+  standing_probability: 0.1
+
+curriculum:
+  mode: schedule               # "performance", "schedule", or "off"
+  enabled: true
+  initial_range_fraction: 0.5
+  initial_lin_vel_x: [0.1, 0.5]
+  initial_lin_vel_y: [0.0, 0.0]
+  initial_ang_vel_z: [0.0, 0.0]
+  lin_vel_x_unlock_level: 0.6
+  lin_vel_y_unlock_level: 0.8
+  ang_vel_z_unlock_level: 0.9
+  schedule_total_steps: 30000000
+  initial_standing_probability: 0.4
+
+randomization:
+  enabled: true
+  push_robot: false
+  randomize_friction: true
+  randomize_base_mass: true
+  randomize_motor_strength: true
+
+reward:
+  # Reward weights (per second; scaled internally by the control timestep).
+  track_lin_vel_xy: 5.0
+  track_ang_vel_z: 1.0
+  yaw_hold: -2.0
+  heading_hold: 0.1
+  side_velocity: 1.0
+  forward_progress: 0.5
+  flat_orientation: -5.0
+  base_height: 0.1
+  feet_air_time: 0.35
+  feet_air_time_variance: -2.0
+  feet_clearance: 0.5
+  feet_contact_tracking: -0.5
+  feet_slide: -1.2
+  action_rate: -0.02
+  action_smoothness: -0.003
+  desired_base_height: 0.27
