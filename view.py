@@ -15,7 +15,7 @@ stack** the environment uses -- ``env.pd`` (PD controller) + ``env.actuator``
 target, so the pose you settle on is the one the policy actually experiences.
 
 Run:
-    python pose_tuner.py
+    python view.py
 
 Requires a display (Tkinter + MuJoCo passive viewer). On a headless machine the
 GUI cannot open; run this on your workstation.

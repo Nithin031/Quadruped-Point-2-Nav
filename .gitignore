@@ -14,3 +14,20 @@ envs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Training outputs
+logs/
+runs/
+tensorboard/
+*.mp4
+!demo.mp4
+
+# Checkpoints (Results/ holds the small pretrained walking checkpoints and IS tracked;
+# ignore any other zips, e.g. logs/ checkpoints)
+*.zip
+!Results/*.zip
+
+# Packaging / tooling
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/

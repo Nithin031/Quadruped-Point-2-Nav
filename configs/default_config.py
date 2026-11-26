@@ -1,13 +1,3 @@
-"""Typed configuration for the Go1 MuJoCo locomotion framework.
-
-Every tunable quantity in the project lives in one of the dataclasses below and
-is reachable from the top-level :class:`Config`. Defaults reproduce the
-behaviour, reward shaping, command ranges, curriculum and PPO settings of the
-reference Isaac Lab task, ported to run natively in MuJoCo.
-
-The config can be overridden from a YAML file with :func:`load_config`; see
-``configs/go1_flat.yaml`` for the schema (any subset of fields may be given).
-"""
 from __future__ import annotations
 
 import os
