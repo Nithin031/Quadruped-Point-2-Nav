@@ -9,7 +9,17 @@ Point-goal navigation for the Unitree Go1 quadruped in MuJoCo, trained with PPO
 
 ## Demo
 
-[Watch the demo video](demo.mp4) (Go1 navigating to a goal in MuJoCo).
+![Go1 walking to the goal in MuJoCo](assets/demo.gif)
+
+[Watch the full demo video](demo.mp4) (Go1 navigating to a goal in MuJoCo).
+
+| Start | Walking to the goal | Reached the goal |
+|:---:|:---:|:---:|
+| ![start](assets/s3.png) | ![mid](assets/s17.png) | ![goal](assets/s39.png) |
+
+## How it is trained
+
+![Two-stage training pipeline](assets/training_pipeline.png)
 
 ## Project layout
 
