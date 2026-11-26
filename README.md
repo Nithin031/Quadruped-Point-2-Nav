@@ -3,8 +3,8 @@
 Point-goal navigation for the Unitree Go1 quadruped in MuJoCo, trained with PPO
 (Stable-Baselines3). Training happens in two stages:
 
-1. **Walking** – learn a robust flat-ground locomotion policy that tracks velocity commands.
-2. **Navigation** – warm-start from the walking policy and fine-tune a goal-conditioned
+1. **Walking**: learn a robust flat-ground locomotion policy that tracks velocity commands.
+2. **Navigation**: warm-start from the walking policy and fine-tune a goal-conditioned
    policy that walks to a target (x, y) point.
 
 ## Demo
@@ -19,7 +19,9 @@ Point-goal navigation for the Unitree Go1 quadruped in MuJoCo, trained with PPO
 
 ## How it is trained
 
-![Two-stage training pipeline](assets/training_pipeline.png)
+![Full training pipeline: walking stage, checkpoint, then navigation stage](assets/training_pipeline.png)
+
+The diagram is editable: open [`assets/training_pipeline.excalidraw`](assets/training_pipeline.excalidraw) at [excalidraw.com](https://excalidraw.com).
 
 ## Project layout
 
